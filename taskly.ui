@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>700</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Taskly</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#Form { background:#dfe3f5; }
+QLabel { background:transparent; color:#1a1a2e; }
+QLabel#lblTitle { font-size:26px; font-weight:bold; color:#2b3a8f; }
+QLabel#lblTagline { color:#9aa3cc; font-style:italic; }
+QLabel#lblBanner { background:#e3f2d0; color:#1b5e20; padding:8px; font-weight:bold; }
+QLabel#lblFormTitle, QLabel#lblDaftar { font-size:15px; font-weight:bold; }
+QFrame#cardTotal, QFrame#cardBelum, QFrame#cardSelesai, QFrame#cardMendesak { background:white; border:1px solid #cfd4e8; }
+QFrame#cardTotal QLabel, QFrame#cardBelum QLabel, QFrame#cardSelesai QLabel, QFrame#cardMendesak QLabel { border:none; background:transparent; }
+QLineEdit, QTextEdit, QComboBox, QDateEdit { background:white; border:1px solid #aaaaaa; padding:4px; }
+QPushButton { background:#3f51b5; color:white; padding:8px; border:none; font-weight:bold; }
+QPushButton:hover { background:#34429a; }
+QPushButton:disabled { background:#b8bdd6; color:#eeeeee; }
+QTableWidget { background:white; border:1px solid #cfd4e8; alternate-background-color:#f3f5fc; }
+QHeaderView::section { background:#c5cae9; color:#1a237e; font-weight:bold; padding:6px; border:1px solid #9fa8da; }</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <item>
+    <widget class="QWidget" name="headerWidget">
+     <layout class="QHBoxLayout" name="headerLayout">
+      <item>
+       <widget class="QLabel" name="lblTitle">
+        <property name="text"><string>Taskly</string></property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="headerSpacer">
+        <property name="orientation"><enum>Qt::Horizontal</enum></property>
+        <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="lblTagline">
+        <property name="text"><string>Manage your tasks, manage your time</string></property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblBanner">
+     <property name="text"><string>✔ Tidak ada deadline yang mendesak. Tetap semangat!</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="statsWidget">
+     <layout class="QHBoxLayout" name="statsLayout">
+      <item>
+       <widget class="QFrame" name="cardTotal">
+        <layout class="QVBoxLayout" name="cardTotalLayout">
+         <item>
+          <widget class="QLabel" name="lblTotalTitle">
+           <property name="text"><string>Total Tugas</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblTotal">
+           <property name="styleSheet"><string notr="true">font-size:30px; font-weight:bold; color:#3f51b5;</string></property>
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardBelum">
+        <layout class="QVBoxLayout" name="cardBelumLayout">
+         <item>
+          <widget class="QLabel" name="lblBelumTitle">
+           <property name="text"><string>Belum Selesai</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblBelum">
+           <property name="styleSheet"><string notr="true">font-size:30px; font-weight:bold; color:#e69500;</string></property>
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardSelesai">
+        <layout class="QVBoxLayout" name="cardSelesaiLayout">
+         <item>
+          <widget class="QLabel" name="lblSelesaiTitle">
+           <property name="text"><string>Selesai</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblSelesai">
+           <property name="styleSheet"><string notr="true">font-size:30px; font-weight:bold; color:#2e7d32;</string></property>
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="cardMendesak">
+        <layout class="QVBoxLayout" name="cardMendesakLayout">
+         <item>
+          <widget class="QLabel" name="lblMendesakTitle">
+           <property name="text"><string>Deadline Mendesak</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblMendesak">
+           <property name="styleSheet"><string notr="true">font-size:30px; font-weight:bold; color:#e53935;</string></property>
+           <property name="text"><string>0</string></property>
+           <property name="alignment"><set>Qt::AlignCenter</set></property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="bodyWidget">
+     <layout class="QHBoxLayout" name="bodyLayout">
+      <item>
+       <widget class="QWidget" name="formWidget">
+        <property name="minimumSize"><size><width>280</width><height>0</height></size></property>
+        <property name="maximumSize"><size><width>320</width><height>16777215</height></size></property>
+        <layout class="QVBoxLayout" name="formLayout">
+         <item>
+          <widget class="QLabel" name="lblFormTitle">
+           <property name="text"><string>Form Tugas</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblNama">
+           <property name="text"><string>Nama Tugas</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="edtNama"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblMapel">
+           <property name="text"><string>Mata Pelajaran</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="edtMapel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblDetail">
+           <property name="text"><string>Detail Tugas</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="txtDetail">
+           <property name="maximumSize"><size><width>16777215</width><height>110</height></size></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblTanggal">
+           <property name="text"><string>Tanggal Deadline</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QDateEdit" name="dateDeadline">
+           <property name="displayFormat"><string>d MMMM yyyy</string></property>
+           <property name="calendarPopup"><bool>true</bool></property>
+           <property name="date">
+            <date><year>2026</year><month>12</month><day>5</day></date>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="lblStatus">
+           <property name="text"><string>Status Tugas</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="cbStatus">
+           <item><property name="text"><string>Belum Selesai</string></property></item>
+           <item><property name="text"><string>Selesai</string></property></item>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnTambah">
+           <property name="text"><string>＋ Tambah Tugas</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnSimpan">
+           <property name="enabled"><bool>false</bool></property>
+           <property name="text"><string>Simpan Perubahan</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnKosongkan">
+           <property name="text"><string>Kosongkan Form</string></property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="formSpacer">
+           <property name="orientation"><enum>Qt::Vertical</enum></property>
+           <property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QWidget" name="listWidget">
+        <layout class="QVBoxLayout" name="listLayout">
+         <item>
+          <widget class="QLabel" name="lblDaftar">
+           <property name="text"><string>Daftar Tugas (deadline terdekat di atas)</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tblTugas">
+           <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+           <property name="alternatingRowColors"><bool>true</bool></property>
+           <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+           <attribute name="verticalHeaderVisible"><bool>false</bool></attribute>
+           <column><property name="text"><string>No</string></property></column>
+           <column><property name="text"><string>Status</string></property></column>
+           <column><property name="text"><string>Nama Tugas</string></property></column>
+           <column><property name="text"><string>Mata Pelajaran</string></property></column>
+           <column><property name="text"><string>Deadline</string></property></column>
+           <column><property name="text"><string>Sisa Waktu</string></property></column>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="bottomLayout">
+           <item>
+            <widget class="QPushButton" name="btnToggle">
+             <property name="text"><string>☑ Tandai Selesai / Belum</string></property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnHapus">
+             <property name="text"><string>Hapus Tugas</string></property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="bottomSpacer">
+             <property name="orientation"><enum>Qt::Horizontal</enum></property>
+             <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="lblFooter">
+             <property name="text"><string>Total: 0   |   Belum selesai: 0   |   Selesai: 0</string></property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
